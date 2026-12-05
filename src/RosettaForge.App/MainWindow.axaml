@@ -1,0 +1,141 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:RosettaForge.Ui.Controls;assembly=RosettaForge.Ui"
+        x:Class="RosettaForge.App.MainWindow"
+        Title="RosettaForge 1.4.0"
+        Width="1280" Height="800"
+        FontFamily="Inter, Segoe UI, DejaVu Sans">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.h">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Foreground" Value="#5A606A"/>
+      <Setter Property="Margin" Value="8,6,4,2"/>
+    </Style>
+    <Style Selector="ListBox.doclist">
+      <Setter Property="MaxHeight" Value="120"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <!-- ============================ MENU ============================ -->
+    <Menu Grid.Row="0" ZIndex="10">
+      <MenuItem Header="File">
+        <MenuItem x:Name="MenuOpen" Header="Open Files…  (multi-select)" InputGesture="Ctrl+O"/>
+        <MenuItem x:Name="MenuCloseDoc" Header="Close File"/>
+        <MenuItem x:Name="MenuCloseAll" Header="Close All Files"/>
+        <Separator/>
+        <MenuItem x:Name="MenuExit" Header="Exit"/>
+      </MenuItem>
+      <MenuItem Header="View">
+        <MenuItem x:Name="MenuViewCode" Header="Decompiled Code"/>
+        <MenuItem x:Name="MenuViewHex" Header="Hex View (full file, paged)"/>
+        <MenuItem x:Name="MenuViewStrings" Header="Strings"/>
+        <MenuItem x:Name="MenuViewEntropy" Header="Entropy"/>
+        <MenuItem x:Name="MenuViewLog" Header="Analysis Log"/>
+      </MenuItem>
+      <MenuItem x:Name="MenuExport" Header="Export">
+        <MenuItem x:Name="MenuExportLangs" Header="Current File as (Selected Language)…">
+          <MenuItem Header="Pseudo-C"           Tag="pseudoc"/>
+          <MenuItem Header="C#"                 Tag="csharp"/>
+          <MenuItem Header="C++"                Tag="cpp"/>
+          <MenuItem Header="C"                  Tag="c"/>
+          <MenuItem Header="Python"             Tag="python"/>
+          <MenuItem Header="Rust"               Tag="rust"/>
+          <MenuItem Header="JavaScript"         Tag="javascript"/>
+          <MenuItem Header="Lua"                Tag="lua"/>
+          <MenuItem Header="Java"               Tag="java"/>
+          <MenuItem Header="Ruby"               Tag="ruby"/>
+          <MenuItem Header="Go"                 Tag="go"/>
+          <MenuItem Header="F#"                 Tag="fsharp"/>
+          <MenuItem Header="Kotlin"             Tag="kotlin"/>
+          <MenuItem Header="Visual Basic"       Tag="vb"/>
+        </MenuItem>
+        <Separator/>
+        <MenuItem x:Name="MenuExportFolder" Header="All Functions to Folder…  (no double-click needed)" InputGesture="Ctrl+E"/>
+        <MenuItem x:Name="MenuExportAllDocs" Header="All Loaded Files to Folder…"/>
+        <Separator/>
+        <MenuItem x:Name="MenuSetLanguage" Header="Show Language in Panels">
+          <MenuItem Header="Pseudo-C"     Tag="pseudoc"/>
+          <MenuItem Header="C#"           Tag="csharp"/>
+          <MenuItem Header="C++"          Tag="cpp"/>
+          <MenuItem Header="C"            Tag="c"/>
+          <MenuItem Header="Python"       Tag="python"/>
+          <MenuItem Header="Rust"         Tag="rust"/>
+          <MenuItem Header="JavaScript"   Tag="javascript"/>
+          <MenuItem Header="Lua"          Tag="lua"/>
+          <MenuItem Header="Java"         Tag="java"/>
+          <MenuItem Header="Ruby"         Tag="ruby"/>
+          <MenuItem Header="Go"           Tag="go"/>
+          <MenuItem Header="F#"           Tag="fsharp"/>
+          <MenuItem Header="Kotlin"       Tag="kotlin"/>
+          <MenuItem Header="Visual Basic" Tag="vb"/>
+        </MenuItem>
+      </MenuItem>
+      <MenuItem Header="Tools">
+        <MenuItem x:Name="MenuOpenHexStudio" Header="Open in HexStudio"/>
+        <MenuItem x:Name="MenuAbout" Header="About"/>
+      </MenuItem>
+    </Menu>
+
+    <!-- ============================ MAIN ============================ -->
+    <Grid Grid.Row="1" ColumnDefinitions="270,*,330">
+
+      <!-- left: files + functions + info -->
+      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <TextBlock Grid.Row="0" Classes="h" Text="LOADED FILES (multi-select import)"/>
+        <ListBox Grid.Row="1" x:Name="DocList" Classes="doclist"/>
+        <ListBox Grid.Row="2" x:Name="FuncList" Margin="0,4,0,0"/>
+        <TextBlock Grid.Row="3" Classes="h" Text="FILE INFO"/>
+        <TextBlock Grid.Row="4" x:Name="InfoText" Margin="10,0,8,6" FontSize="11.5" TextWrapping="Wrap" Foreground="#4A505A"/>
+      </Grid>
+
+      <GridSplitter Grid.Column="1" Width="4" Background="Transparent"/>
+
+      <!-- center: tabs -->
+      <TabControl Grid.Column="1" x:Name="CenterTabs" Margin="4,4,0,4">
+        <TabItem Header="Code" x:Name="TabCode">
+          <ui:CodeViewer x:Name="CodeView"/>
+        </TabItem>
+        <TabItem Header="Hex" x:Name="TabHex">
+          <Grid RowDefinitions="*,Auto">
+            <ui:HexEditorControl Grid.Row="0" x:Name="HexView"/>
+            <TextBlock Grid.Row="1" x:Name="HexStatus" Height="20" Margin="6,2" FontSize="11.5" Foreground="#5A606A"/>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Strings" x:Name="TabStrings">
+          <ListBox x:Name="StringsList"/>
+        </TabItem>
+        <TabItem Header="Entropy" x:Name="TabEntropy">
+          <Grid RowDefinitions="*,Auto">
+            <ui:EntropyChart Grid.Row="0" x:Name="EntropyView"/>
+            <ListBox Grid.Row="1" x:Name="EntropyList" Height="120"/>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Log" x:Name="TabLog">
+          <ui:CodeViewer x:Name="LogView" FontSize="12"/>
+        </TabItem>
+      </TabControl>
+
+      <GridSplitter Grid.Column="1" Width="4" Background="Transparent"/>
+
+      <!-- right: preview panel (pseudo-C or selected language) -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,*" Margin="0,4,4,4">
+        <Border Grid.Row="0" Background="#EEF2F8" CornerRadius="4" Padding="8,5" Margin="0,0,0,4">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="PREVIEW: " FontWeight="SemiBold" FontSize="11.5" Foreground="#4A5568"/>
+            <TextBlock x:Name="PreviewLangLabel" Text="Pseudo-C" FontWeight="Bold" FontSize="11.5" Foreground="#2C5AA0"/>
+          </StackPanel>
+        </Border>
+        <ui:CodeViewer Grid.Row="1" x:Name="PreviewView"/>
+      </Grid>
+    </Grid>
+
+    <!-- ============================ STATUS ============================ -->
+    <Border Grid.Row="2" Background="#F2F4F7" Padding="10,4">
+      <TextBlock x:Name="StatusText" Text="Ready — File → Open Files… imports any number of binaries at once." FontSize="12" Foreground="#4A505A"/>
+    </Border>
+  </Grid>
+</Window>
