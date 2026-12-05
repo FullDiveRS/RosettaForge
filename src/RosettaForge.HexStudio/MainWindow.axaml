@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:RosettaForge.Ui.Controls;assembly=RosettaForge.Ui"
+        x:Class="RosettaForge.HexStudio.MainWindow"
+        Title="HexStudio — RosettaForge 1.4.0"
+        Width="1100" Height="700"
+        FontFamily="Inter, Segoe UI, DejaVu Sans">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="12,5"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Menu Grid.Row="0">
+      <MenuItem Header="File">
+        <MenuItem Header="Open…" Command="{Binding OpenCommand}"/>
+        <MenuItem Header="Close" Command="{Binding CloseCommand}"/>
+        <Separator/>
+        <MenuItem Header="Exit" Command="{Binding ExitCommand}"/>
+      </MenuItem>
+      <MenuItem Header="Go">
+        <MenuItem Header="Go to Offset…" Command="{Binding GotoCommand}"/>
+      </MenuItem>
+    </Menu>
+    <ui:HexEditorControl Grid.Row="1" x:Name="HexView"/>
+    <Border Grid.Row="2" Background="#F2F4F7" Padding="10,4">
+      <StackPanel Orientation="Horizontal">
+        <Button Content="Open…" Command="{Binding OpenCommand}"/>
+        <Button Content="Go to offset…" Command="{Binding GotoCommand}"/>
+        <TextBlock x:Name="StatusText" Text="Ready — open any file (no size limit; pages are read on demand)."
+                   FontSize="12" Foreground="#4A505A" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RosettaForge.Core", "src\RosettaForge.Core\RosettaForge.Core.csproj", "{7A43CDD9-0035-4549-82BF-3D2F7E70B935}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RosettaForge.Ui", "src\RosettaForge.Ui\RosettaForge.Ui.csproj", "{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RosettaForge.App", "src\RosettaForge.App\RosettaForge.App.csproj", "{E344A3F9-B51B-4875-89B8-9F230F80A9AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RosettaForge.HexStudio", "src\RosettaForge.HexStudio\RosettaForge.HexStudio.csproj", "{88C64F9A-5A20-4078-81F5-CCFB393214E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RosettaForge.Cli", "src\RosettaForge.Cli\RosettaForge.Cli.csproj", "{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7A43CDD9-0035-4549-82BF-3D2F7E70B935}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A43CDD9-0035-4549-82BF-3D2F7E70B935}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A43CDD9-0035-4549-82BF-3D2F7E70B935}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A43CDD9-0035-4549-82BF-3D2F7E70B935}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E344A3F9-B51B-4875-89B8-9F230F80A9AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E344A3F9-B51B-4875-89B8-9F230F80A9AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E344A3F9-B51B-4875-89B8-9F230F80A9AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E344A3F9-B51B-4875-89B8-9F230F80A9AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88C64F9A-5A20-4078-81F5-CCFB393214E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88C64F9A-5A20-4078-81F5-CCFB393214E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88C64F9A-5A20-4078-81F5-CCFB393214E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88C64F9A-5A20-4078-81F5-CCFB393214E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7A43CDD9-0035-4549-82BF-3D2F7E70B935} = {7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}
+		{1E371DC3-ACA1-46A6-A17F-91CA9597BBDF} = {7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}
+		{E344A3F9-B51B-4875-89B8-9F230F80A9AF} = {7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}
+		{88C64F9A-5A20-4078-81F5-CCFB393214E4} = {7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}
+		{3A8BCA45-4DAB-4449-BAD2-4C59E4E419FF} = {7C239CA7-2CE8-4C90-AD92-A6A37F1A027A}
+	EndGlobalSection
+EndGlobal

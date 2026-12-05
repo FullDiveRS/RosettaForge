@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>RosettaForge.Cli</RootNamespace>
+    <AssemblyName>rfcli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RosettaForge.Core/RosettaForge.Core.csproj" />
+  </ItemGroup>
+</Project>
